@@ -59,10 +59,31 @@
                         <textarea id="judul" rows="8"
                             placeholder="Contoh: Apa Itu Swap Memory | dan Kapan Sistem Membutuhkannya? #server"></textarea>
                         <p class="hashtag-info" id="hashtag-info">Hashtag ditemukan: -</p>
+                        <span class="panel-label upload-label">Foto Ilustrasi</span>
+
+                        <div class="foto-aksi">
+                            <button type="button" class="btn btn-primary" id="btn-cari-foto">Cari Foto</button>
+                            <span class="foto-status" id="foto-status" role="status" aria-live="polite"></span>
+                        </div>
+
+                        <div class="galeri" id="galeri">
+                            
+                        </div>
+
+                        <p class="galeri-catatan">
+                            Foto dari
+                            <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a> dan
+                            <a href="https://unsplash.com/?utm_source=idcloudhost_blog_thumbnail_generator&amp;utm_medium=referral"
+                                target="_blank" rel="noopener">Unsplash</a>.
+                        </p>
+
+                        <label for="upload-foto" class="panel-label upload-label">Atau unggah foto sendiri</label>
+                        <input type="file" id="upload-foto" accept="image/*">
                     </div>
 
                     <div class="panel panel-preview">
                         <canvas id="preview-canvas" width="1280" height="720"></canvas>
+                        <p class="kredit-foto" id="kredit-foto"></p>
                         <div class="controls">
                             <div class="slider-group">
                                 <label for="img-x">Posisi Ilustrasi - Horizontal</label>
@@ -76,12 +97,12 @@
 
                             <div class="slider-group">
                                 <label for="img-zoom">Zoom In/Out Ilustrasi</label>
-                                <input type="range" id="img-zoom" min="50" max="200" value="100">
+                                <input type="range" id="img-zoom" min="100" max="200" value="100">
                             </div>
 
                             <div class="slider-group">
                                 <label for="text-y">Posisi Teks - Vertikal</label>
-                                <input type="range" id="text-y" min="0" max="100" value="35">
+                                <input type="range" id="text-y" min="0" max="100" value="50">
                             </div>
                         </div>
                         <div class="color-controls">
@@ -107,7 +128,7 @@
                         </div>
 
                         <div class="action-buttons">
-                            <button type="button" class="btn btn-outline" id="btn-refresh">Refresh</button>
+                            <button type="button" class="btn btn-outline" id="btn-refresh">Foto Lainnya</button>
                             <button type="button" class="btn btn-primary" id="btn-download">Download</button>
                         </div>
                     </div>
