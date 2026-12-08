@@ -26,6 +26,10 @@ body {
   line-height: 1.6;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .hero {
   background:
     radial-gradient(circle at 85% 0%, rgba(34, 129, 255, 0.18), transparent 45%),
@@ -202,14 +206,21 @@ input[type="file"]::file-selector-button {
 
 .foto-aksi {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .foto-status {
+  min-height: 1.3em;
+  margin: 0 0 10px;
   font-size: 0.875rem;
   color: var(--teks-lembut);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .galeri {
@@ -419,7 +430,7 @@ input[type="range"]:focus-visible {
 
 .action-buttons {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 12px;
   margin-top: 24px;
 }

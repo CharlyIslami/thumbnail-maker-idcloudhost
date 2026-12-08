@@ -43,6 +43,8 @@ const sliderTeksY = document.getElementById("text-y");
 const btnCariFoto = document.getElementById('btn-cari-foto');
 const statusFoto = document.getElementById('foto-status');
 const galeri = document.getElementById('galeri');
+const btnFotoLainnya = document.getElementById('btn-foto-lainnya');
+const idDiGaleri = new Set();
 
 let kataCari = '';
 let halamanSekarang = 0;
@@ -218,6 +220,34 @@ function pilihFoto(dataFoto, figure) {
   gambarBaru.src = alamat;
 }
 
+async function ambilHalaman(kata, halaman) {
+  const respons = await fetch('api/search.php?q=' + encodeURIComponent(kata) + '&halaman=' + halaman);
+  const data = await respons.json();
+
+  if (!respons.ok) {
+    throw new Error(data.kesalahan.join(' '));
+  }
+
+  return data;
+}
+
+function tambahkanKeGaleri(daftar) {
+  let jumlah = 0;
+  let pertama = null;
+
+  daftar.forEach(function (dataFoto) {
+    if (idDiGaleri.has(dataFoto.id)) return;
+    idDiGaleri.add(dataFoto.id);
+
+    const thumb = buatThumb(dataFoto, jumlah);
+    if (!pertama) pertama = thumb;
+    galeri.appendChild(thumb);
+    jumlah++;
+  });
+
+  return { jumlah: jumlah, pertama: pertama };
+}
+
 async function cariFoto() {
   if (sedangMencari) return;
 
@@ -229,38 +259,66 @@ async function cariFoto() {
   }
 
   sedangMencari = true;
+  btnFotoLainnya.hidden = true;
   statusFoto.textContent = 'Mencari foto…';
   tampilkanRangka(12);
+  idDiGaleri.clear();
 
   try {
-    const respons = await fetch('api/search.php?q=' + encodeURIComponent(kata) + '&halaman=1');
-    const data = await respons.json();
-
-    if (!respons.ok) {
-      throw new Error(data.kesalahan.join(' '));
-    }
+    const data = await ambilHalaman(kata, 1);
 
     galeri.innerHTML = '';
+    const hasil = tambahkanKeGaleri(data.foto);
 
-    if (data.foto.length === 0) {
+    if (hasil.jumlah === 0) {
       statusFoto.textContent = 'Tidak ada foto untuk "' + kata + '". Coba kata kunci lain.';
       return;
     }
 
-    data.foto.forEach(function (foto, i) {
-      galeri.appendChild(buatThumb(foto, i));
-    });
-
     kataCari = kata;
     halamanSekarang = 1;
+    btnFotoLainnya.hidden = false;
 
     const catatan = data.kesalahan.length ? ' ' + data.kesalahan.join(' ') : '';
-    statusFoto.textContent = data.foto.length + ' foto ditemukan.' + catatan;
+    statusFoto.textContent = hasil.jumlah + ' foto ditemukan.' + catatan;
   } catch (galat) {
     galeri.innerHTML = '';
     statusFoto.textContent = 'Gagal mencari foto. Coba lagi sebentar lagi.';
     console.error(galat);
   } finally {
+    sedangMencari = false;
+  }
+}
+
+async function fotoLainnya() {
+  if (sedangMencari || !kataCari) return;
+
+  sedangMencari = true;
+  btnFotoLainnya.disabled = true;
+  statusFoto.textContent = 'Memuat foto lainnya…';
+
+  try {
+    const data = await ambilHalaman(kataCari, halamanSekarang + 1);
+
+    if (data.foto.length === 0) {
+      btnFotoLainnya.hidden = true;
+      statusFoto.textContent = 'Tidak ada foto lagi untuk "' + kataCari + '".';
+      return;
+    }
+
+    halamanSekarang++;
+    const hasil = tambahkanKeGaleri(data.foto);
+
+    if (hasil.pertama) {
+      hasil.pertama.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    statusFoto.textContent = 'Menampilkan ' + galeri.children.length + ' foto.';
+  } catch (galat) {
+    statusFoto.textContent = 'Gagal memuat foto lainnya. Coba lagi.';
+    console.error(galat);
+  } finally {
+    btnFotoLainnya.disabled = false;
     sedangMencari = false;
   }
 }
@@ -393,6 +451,7 @@ inputJudul.addEventListener("input", gambarThumbnail);
 sliderTeksY.addEventListener("input", gambarThumbnail);
 inputJudul.addEventListener("input", perbaruiHashtag);
 btnCariFoto.addEventListener('click', cariFoto);
+btnFotoLainnya.addEventListener('click', fotoLainnya);
 inputFoto.addEventListener("change", function () {
   const berkas = inputFoto.files[0];
   if (!berkas) return;
