@@ -4,6 +4,8 @@ require __DIR__ . '/providers/unsplash.php';
 require __DIR__ . '/cache.php';
 
 $config = require __DIR__ . '/config.php';
+const FOTO_PIXABAY  = 40;
+const FOTO_UNSPLASH = 30;
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -16,7 +18,7 @@ if ($kata === '' || mb_strlen($kata) > 100) {
     exit;
 }
 
-$kunciCache = 'q=' . mb_strtolower($kata) . '|halaman=' . $halaman . '|v1';
+$kunciCache = 'q=' . mb_strtolower($kata) . '|halaman=' . $halaman . '|v2';
 
 $tersimpan = bacaCache($kunciCache);
 
@@ -46,14 +48,14 @@ $daftar    = [];
 $kesalahan = [];
 
 try {
-    $daftar[] = fotoPixabay($config['pixabay_key'], $kata, $halaman, 6);
+    $daftar[] = fotoPixabay($config['pixabay_key'], $kata, $halaman, FOTO_PIXABAY);
 } catch (Exception $e) {
     error_log($e->getMessage());
     $kesalahan[] = 'Pixabay tidak dapat dihubungi.';
 }
 
 try {
-    $daftar[] = fotoUnsplash($config['unsplash_key'], $kata, $halaman, 6);
+    $daftar[] = fotoUnsplash($config['unsplash_key'], $kata, $halaman, FOTO_UNSPLASH);
 } catch (Exception $e) {
     error_log($e->getMessage());
     $kesalahan[] = 'Unsplash tidak dapat dihubungi.';
