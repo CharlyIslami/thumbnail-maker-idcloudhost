@@ -443,7 +443,7 @@ function gambarThumbnail() {
   ctx.textBaseline = "top";
 
   ctx.font = "800 56px Figtree, Arial, sans-serif";
-  const barisJudul = pecahBaris(judul, LEBAR_TEKS, 2);
+  const barisJudul = pecahBaris(judul, LEBAR_TEKS, 3);
 
   ctx.font = "600 32px Figtree, Arial, sans-serif";
   const barisSub = pecahBaris(subjudul, LEBAR_TEKS, 3);
