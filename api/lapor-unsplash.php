@@ -1,5 +1,9 @@
 <?php
-$config = require __DIR__ . '/config.php';
+$lokasiConfig = file_exists(__DIR__ . '/config.php')
+    ? __DIR__ . '/config.php'
+    : dirname(__DIR__, 2) . '/thumbnail-maker-config.php';
+
+$config = require $lokasiConfig;
 
 header('Content-Type: application/json; charset=utf-8');
 

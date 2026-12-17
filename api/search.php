@@ -3,7 +3,11 @@ require __DIR__ . '/providers/pixabay.php';
 require __DIR__ . '/providers/unsplash.php';
 require __DIR__ . '/cache.php';
 
-$config = require __DIR__ . '/config.php';
+$lokasiConfig = file_exists(__DIR__ . '/config.php')
+    ? __DIR__ . '/config.php'
+    : dirname(__DIR__, 2) . '/thumbnail-maker-config.php';
+
+$config = require $lokasiConfig;
 const FOTO_PIXABAY  = 40;
 const FOTO_UNSPLASH = 30;
 

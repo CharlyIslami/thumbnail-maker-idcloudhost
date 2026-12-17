@@ -1,6 +1,7 @@
 <?php
 
-const FOLDER_CACHE = __DIR__ . '/../cache';
+$cacheLuar = dirname(__DIR__, 2) . '/thumbnail-maker-cache';
+define('FOLDER_CACHE', is_dir($cacheLuar) ? $cacheLuar : __DIR__ . '/../cache');
 const MASA_CACHE   = 86400;
 
 function jalurCache(string $kunci): string
